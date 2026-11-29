@@ -47,18 +47,13 @@ jobs:
         run: |
           sed -i -e "s/const SizeType length;/SizeType length;/g" external/json/document.h
           # Workaround for this issue: https://stackoverflow.com/questions/62334452/fast-math-cause-undefined-reference-to-pow-finite
-          echo "extern \"C\" float   __powf_finite(float x, float y) { return powf(x, y); }"   >> tests/cpp-empty-test/proj.linux/main.cpp
-          echo "extern \"C\" float   __expf_finite(float x)          { return expf(x); }"      >> tests/cpp-empty-test/proj.linux/main.cpp
-          echo "extern \"C\" float   __logf_finite(float x)          { return logf(x); }"      >> tests/cpp-empty-test/proj.linux/main.cpp
-          echo "extern \"C\" float  __acosf_finite(float x)          { return acosf(x); }"     >> tests/cpp-empty-test/proj.linux/main.cpp
-          echo "extern \"C\" float __atan2f_finite(float y, float x) { return atan2f(y, x); }" >> tests/cpp-empty-test/proj.linux/main.cpp
-          cat tests/cpp-empty-test/proj.linux/main.cpp
-          echo "extern \"C\" float   __powf_finite(float x, float y) { return powf(x, y); }"   >> tests/cpp-tests/proj.linux/main.cpp
-          echo "extern \"C\" float   __expf_finite(float x)          { return expf(x); }"      >> tests/cpp-tests/proj.linux/main.cpp
-          echo "extern \"C\" float   __logf_finite(float x)          { return logf(x); }"      >> tests/cpp-tests/proj.linux/main.cpp
-          echo "extern \"C\" float  __acosf_finite(float x)          { return acosf(x); }"     >> tests/cpp-tests/proj.linux/main.cpp
-          echo "extern \"C\" float __atan2f_finite(float y, float x) { return atan2f(y, x); }" >> tests/cpp-tests/proj.linux/main.cpp
-          cat tests/cpp-tests/proj.linux/main.cpp
+          for prj in tests/cpp-empty-test tests/cpp-tests tests/lua-empty-test/project tests/lua-tests/project; do
+              echo "extern \"C\" float   __powf_finite(float x, float y) { return powf(x, y); }"   >> $prj/proj.linux/main.cpp
+              echo "extern \"C\" float   __expf_finite(float x)          { return expf(x); }"      >> $prj/proj.linux/main.cpp
+              echo "extern \"C\" float   __logf_finite(float x)          { return logf(x); }"      >> $prj/proj.linux/main.cpp
+              echo "extern \"C\" float  __acosf_finite(float x)          { return acosf(x); }"     >> $prj/proj.linux/main.cpp
+              echo "extern \"C\" float __atan2f_finite(float y, float x) { return atan2f(y, x); }" >> $prj/proj.linux/main.cpp
+          done
       - name: Build Project
         run: |
           cmake -S . -B bld
