@@ -144,7 +144,7 @@ jobs:
       - name: Build Project
         run: |
           sed -i -e "s/const SizeType length;/SizeType length;/g" external/json/document.h
-          cmake -S . -B bld -GXcode
+          cmake -S . -B bld -GXcode -DCMAKE_OSX_ARCHITECTURES=x86_64
           cmake --build bld
 
   macos-latest_ios:
