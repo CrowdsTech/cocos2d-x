@@ -53,6 +53,12 @@ jobs:
           echo "extern \"C\" float  __acosf_finite(float x)          { return acosf(x); }"     >> tests/cpp-empty-test/proj.linux/main.cpp
           echo "extern \"C\" float __atan2f_finite(float y, float x) { return atan2f(y, x); }" >> tests/cpp-empty-test/proj.linux/main.cpp
           cat tests/cpp-empty-test/proj.linux/main.cpp
+          echo "extern \"C\" float   __powf_finite(float x, float y) { return powf(x, y); }"   >> tests/cpp-tests/proj.linux/main.cpp
+          echo "extern \"C\" float   __expf_finite(float x)          { return expf(x); }"      >> tests/cpp-tests/proj.linux/main.cpp
+          echo "extern \"C\" float   __logf_finite(float x)          { return logf(x); }"      >> tests/cpp-tests/proj.linux/main.cpp
+          echo "extern \"C\" float  __acosf_finite(float x)          { return acosf(x); }"     >> tests/cpp-tests/proj.linux/main.cpp
+          echo "extern \"C\" float __atan2f_finite(float y, float x) { return atan2f(y, x); }" >> tests/cpp-tests/proj.linux/main.cpp
+          cat tests/cpp-tests/proj.linux/main.cpp
       - name: Build Project
         run: |
           cmake -S . -B bld
@@ -73,6 +79,7 @@ jobs:
           "C:\Python27" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           "C:\Python27\Scripts" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
       - name: Download Dependencies
+        shell: cmd
         run: |
           where python  && (where python  && python  --version) || verify >nul
           where python2 && (where python2 && python2 --version) || verify >nul
@@ -81,6 +88,7 @@ jobs:
           where pip3    && (where pip3    && pip3    --version) || verify >nul
           python2 download-deps.py --r no
       - name: Build Project
+        shell: cmd
         run: |
           sed -i -e "s/const SizeType length;/SizeType length;/g" external/json/document.h
           cmake -S . -B bld -G "Visual Studio 18 2026" -A Win32
@@ -101,6 +109,7 @@ jobs:
           "C:\Python27" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           "C:\Python27\Scripts" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
       - name: Download Dependencies
+        shell: cmd
         run: |
           where python  && (where python  && python  --version) || verify >nul
           where python2 && (where python2 && python2 --version) || verify >nul
@@ -109,6 +118,7 @@ jobs:
           where pip3    && (where pip3    && pip3    --version) || verify >nul
           python2 download-deps.py --r no
       - name: Build Project
+        shell: cmd
         run: |
           sed -i -e "s/const SizeType length;/SizeType length;/g" external/json/document.h
           cmake -S . -B bld -G "Visual Studio 17 2022" -A Win32
@@ -216,7 +226,7 @@ jobs:
           # Patch Gradle and Gradle plug-in versions to be used during prebuilt library generation
           find . -name gradle-wrapper.properties | xargs sed -i -e "s/gradle-.*-all.zip/gradle-8.2-bin.zip/g"
           find . -name gradle-wrapper.properties | xargs grep "gradle-.*.zip"
-          find . -name gradle.properties         | xargs sed -i -e "s/PROP_MIN_SDK_VERSION=.*/PROP_MIN_SDK_VERSION=${ANDROID_MIN_SDK}/g" -e "s/PROP_BUILD_TOOLS_VERSION=.*/PROP_BUILD_TOOLS_VERSION=34.0.0/g"
+          find . -name gradle.properties         | xargs sed -i -e "s/PROP_MIN_SDK_VERSION=.*/PROP_MIN_SDK_VERSION=24/g" -e "s/PROP_BUILD_TOOLS_VERSION=.*/PROP_BUILD_TOOLS_VERSION=34.0.0/g"
           find . -name gradle.properties         | xargs grep "^PROP_.*="
           find . -name build.gradle              | xargs sed -i -e "s/com.android.tools.build:gradle:...../com.android.tools.build:gradle:8.2.1/g"
           find . -name build.gradle              | xargs grep "com.android.tools.build:gradle:"
@@ -269,7 +279,7 @@ jobs:
           # Patch Gradle and Gradle plug-in versions to be used during prebuilt library generation
           find . -name gradle-wrapper.properties | xargs sed -i -e "s/gradle-.*-all.zip/gradle-8.2-bin.zip/g"
           find . -name gradle-wrapper.properties | xargs grep "gradle-.*.zip"
-          find . -name gradle.properties         | xargs sed -i -e "s/PROP_MIN_SDK_VERSION=.*/PROP_MIN_SDK_VERSION=${ANDROID_MIN_SDK}/g" -e "s/PROP_BUILD_TOOLS_VERSION=.*/PROP_BUILD_TOOLS_VERSION=34.0.0/g"
+          find . -name gradle.properties         | xargs sed -i -e "s/PROP_MIN_SDK_VERSION=.*/PROP_MIN_SDK_VERSION=24/g" -e "s/PROP_BUILD_TOOLS_VERSION=.*/PROP_BUILD_TOOLS_VERSION=34.0.0/g"
           find . -name gradle.properties         | xargs grep "^PROP_.*="
           find . -name build.gradle              | xargs sed -i -e "s/com.android.tools.build:gradle:...../com.android.tools.build:gradle:8.2.1/g"
           find . -name build.gradle              | xargs grep "com.android.tools.build:gradle:"
