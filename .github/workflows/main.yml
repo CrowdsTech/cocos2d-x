@@ -215,6 +215,8 @@ jobs:
           find . -name build.gradle              | xargs sed -i -e "s/com.android.tools.build:gradle:...../com.android.tools.build:gradle:8.2.1/g"
           find . -name build.gradle              | xargs grep "com.android.tools.build:gradle:"
       - name: Build Project
+        env:
+            JAVA_HOME: ${{ env.JAVA_HOME_17_X64 }}
         run: |
           sed -i -e "s/const SizeType length;/SizeType length;/g" ../../../external/json/document.h
           export ANDROID_NDK=${ANDROID_NDK_ROOT}
@@ -263,6 +265,8 @@ jobs:
           find . -name build.gradle              | xargs sed -i -e "s/com.android.tools.build:gradle:...../com.android.tools.build:gradle:8.2.1/g"
           find . -name build.gradle              | xargs grep "com.android.tools.build:gradle:"
       - name: Build Project
+        env:
+            JAVA_HOME: ${{ env.JAVA_HOME_17_X64 }}
         run: |
           export ANDROID_NDK=${ANDROID_NDK_ROOT}
           export NDK_ROOT=${ANDROID_NDK_ROOT}
