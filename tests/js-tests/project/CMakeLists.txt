@@ -40,10 +40,10 @@ set(res_main_files
     "${CMAKE_CURRENT_SOURCE_DIR}/../main.js"
     "${CMAKE_CURRENT_SOURCE_DIR}/../project.json"
     )
-# to check, dumplicate copy on macOS sometime. why? 
-# "${COCOS2DX_ROOT_PATH}/tests/cpp-tests/Resources"
-set(res_res_folders
+set(res_resjs_folders
     "${CMAKE_CURRENT_SOURCE_DIR}/../resjs"
+    )
+set(res_res_folders
     "${CMAKE_CURRENT_SOURCE_DIR}/../res"
     "${COCOS2DX_ROOT_PATH}/tests/cpp-tests/Resources"
     )
@@ -55,10 +55,11 @@ set(res_script_folders
     )
 if(APPLE OR VS)
     cocos_mark_multi_resources(res_main RES_TO "Resources" FILES ${res_main_files})
+    cocos_mark_multi_resources(res_resjs RES_TO "Resources/res/resjs" FOLDERS ${res_resjs_folders})
     cocos_mark_multi_resources(res_res RES_TO "Resources/res" FOLDERS ${res_res_folders})
     cocos_mark_multi_resources(res_src RES_TO "Resources/src" FOLDERS ${res_src_folders})
     cocos_mark_multi_resources(res_script RES_TO "Resources/script" FOLDERS ${res_script_folders})
-    set(cc_common_res ${res_main} ${res_res} ${res_src} ${res_script})
+    set(cc_common_res ${res_main} ${res_resjs} ${res_res} ${res_src} ${res_script})
 endif()
 
 # record sources, headers...
@@ -165,8 +166,8 @@ endif()
 if(LINUX OR WINDOWS)
     set(APP_RES_DIR "$<TARGET_FILE_DIR:${APP_NAME}>/Resources")
     cocos_copy_target_res(${APP_NAME} COPY_TO ${APP_RES_DIR} FILES ${res_main_files})
+    cocos_copy_target_res(${APP_NAME} COPY_TO ${APP_RES_DIR}/res/resjs FOLDERS ${res_resjs_folders})
     cocos_copy_target_res(${APP_NAME} COPY_TO ${APP_RES_DIR}/res FOLDERS ${res_res_folders})
     cocos_copy_target_res(${APP_NAME} COPY_TO ${APP_RES_DIR}/src FOLDERS ${res_src_folders})
     cocos_copy_target_res(${APP_NAME} COPY_TO ${APP_RES_DIR}/script FOLDERS ${res_script_folders})
 endif()
-
